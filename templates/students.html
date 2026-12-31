@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Students · Campusly{% endblock %}
+{% block breadcrumb %}Students{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">STUDENT DIRECTORY</div><h1>Students <span class="count-badge">{{ students|length }}</span></h1><p>Manage student profiles, academic marks and attendance.</p></div><a class="btn btn-primary" href="{{ url_for('add_student') }}">＋ Add new student</a></div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>All student records</h2><p>Search, update or remove a student record.</p></div><form class="search-form" method="get"><span>⌕</span><input name="q" value="{{ search }}" placeholder="Search students..." aria-label="Search students"><button type="submit">Search</button></form></div>
+  {% if students %}
+  <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>MARKS</th><th>ATTENDANCE</th><th>GRADE</th><th class="right">ACTIONS</th></tr></thead><tbody>
+  {% for s in students %}<tr><td><div class="student-cell"><div class="student-avatar">{{ s.name[:1]|upper }}</div><div><strong>{{ s.name }}</strong><small>{{ s.email }}</small></div></div></td><td>{{ s.course }}</td><td><strong>{{ s.marks|round(1) }}</strong><span class="muted"> / 100</span></td><td><div class="attendance-cell"><span>{{ s.attendance|round(1) }}%</span><div class="table-progress"><span style="width:{{ s.attendance }}%"></span></div></div></td><td><span class="grade grade-{{ s.grade|replace('+','plus') }}">{{ s.grade }}</span></td><td class="right"><div class="actions"><a class="action-btn" href="{{ url_for('edit_student', student_id=s.id) }}" title="Edit">✎</a><form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student record?');"><button class="action-btn delete" title="Delete" type="submit">⌫</button></form></div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-illustration">⌕</div><h3>{% if search %}No matching students{% else %}No students added yet{% endif %}</h3><p>{% if search %}Try another name, email or course.{% else %}Add your first student to create a record.{% endif %}</p>{% if not search %}<a class="btn btn-primary" href="{{ url_for('add_student') }}">＋ Add a student</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}

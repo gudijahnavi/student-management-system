@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Overview · Campusly{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">YOUR SCHOOL AT A GLANCE</div><h1>Good morning, Admin <span class="wave">✦</span></h1><p>Here’s what’s happening across your student records today.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('add_student') }}">＋ Add new student</a>
+</div>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon violet">♙</span></div><div class="stat-number">{{ total }}</div><div class="stat-note"><span class="note-pill">● Records</span> registered in system</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Average marks</span><span class="stat-icon blue">⌁</span></div><div class="stat-number">{{ avg_marks }}<small>/ 100</small></div><div class="stat-note">Overall academic performance</div><div class="mini-progress"><span style="width:{{ avg_marks }}%"></span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Average attendance</span><span class="stat-icon green">✓</span></div><div class="stat-number">{{ avg_att }}<small>%</small></div><div class="stat-note">Across all student records</div><div class="mini-progress green-bar"><span style="width:{{ avg_att }}%"></span></div></article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Recently added students</h2><p>Latest records in your workspace</p></div><a class="text-link" href="{{ url_for('students') }}">View all students <span>→</span></a></div>
+  {% if recent %}
+  <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>MARKS</th><th>ATTENDANCE</th><th>GRADE</th></tr></thead><tbody>
+  {% for s in recent %}<tr><td><div class="student-cell"><div class="student-avatar">{{ s.name[:1]|upper }}</div><div><strong>{{ s.name }}</strong><small>{{ s.email }}</small></div></div></td><td>{{ s.course }}</td><td><strong>{{ s.marks|round(1) }}</strong><span class="muted"> / 100</span></td><td><div class="attendance-cell"><span>{{ s.attendance|round(1) }}%</span><div class="table-progress"><span style="width:{{ s.attendance }}%"></span></div></div></td><td><span class="grade grade-{{ s.grade|replace('+','plus') }}">{{ s.grade }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-illustration">♙</div><h3>Your student list starts here</h3><p>Add your first student to begin managing marks and attendance.</p><a class="btn btn-primary" href="{{ url_for('add_student') }}">＋ Add a student</a></div>{% endif %}
+</section>
+<div class="bottom-tip"><span class="tip-symbol">✦</span><div><strong>Everything organized, all in one view.</strong><p>Keep student details, academic results and attendance together in a single workspace.</p></div></div>
+{% endblock %}
